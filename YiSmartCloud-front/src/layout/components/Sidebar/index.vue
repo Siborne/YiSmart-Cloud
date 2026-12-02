@@ -91,7 +91,7 @@ const activeMenu = computed(() => {
       color: v-bind(getMenuTextColor);
       
       &.is-active {
-        color: var(--menu-active-text, var(--el-color-primary, #00b8a0));
+        color: var(--menu-active-text, var(--el-color-primary, #16865a));
         /* 背景由全局 sidebar.scss 的现代化激活态样式控制 */
         background-color: transparent !important;
       }

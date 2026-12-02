@@ -372,7 +372,7 @@ getList()
 }
 
 .legend-icon.occupied {
-  color: #409eff;
+  color: #16865a;
 }
 
 .legend-icon.leave {
@@ -483,7 +483,7 @@ getList()
 }
 
 .status-icon.status-occupied {
-  color: #409eff;
+  color: #16865a;
 }
 
 .status-icon.status-repair {

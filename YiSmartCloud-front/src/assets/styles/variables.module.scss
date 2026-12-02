@@ -8,31 +8,31 @@ $tiffany: #4AB7BD;
 $yellow: #FEC171;
 $panGreen: #30B08F;
 
-// 默认主题变量（侧边栏深色：偏 slate 的现代后台色）
-$menuText: #94a3b8;
+// 默认主题变量（侧边栏深色：现代墨绿）
+$menuText: #a7c4b8;
 $menuActiveText: #f8fafc;
-$menuBg: #0f172a;
-$menuHover: #1e293b;
+$menuBg: #0b1f1a;
+$menuHover: #16352c;
 
 // 浅色主题theme-light
 $menuLightBg: #ffffff;
 $menuLightHover: #f0f1f5;
 $menuLightText: #303133;
-$menuLightActiveText: #00b8a0;
+$menuLightActiveText: #16865a;
 
 // 基础变量
 $base-sidebar-width: 200px;
 $sideBarWidth: 200px;
 
 // 菜单暗色变量
-$base-menu-color: #94a3b8;
+$base-menu-color: #a7c4b8;
 $base-menu-color-active: #f8fafc;
-$base-menu-background: #0f172a;
-$base-sub-menu-background: #020617;
-$base-sub-menu-hover: #1e293b;
+$base-menu-background: #0b1f1a;
+$base-sub-menu-background: #071713;
+$base-sub-menu-hover: #16352c;
 
 // 组件变量
-$--color-primary: #00b8a0;
+$--color-primary: #16865a;
 $--color-success: #67C23A;
 $--color-warning: #E6A23C;
 $--color-danger: #F56C6C;
@@ -68,20 +68,29 @@ $--color-info: #909399;
 // CSS变量定义
 :root {
   /* 与布局设置中的默认主题色一致，便于 Element Plus 组件与顶栏主题对齐 */
-  --el-color-primary: #00b8a0;
+  --el-color-primary: #16865a;
+  --el-color-primary-light-3: #4fae84;
+  --el-color-primary-light-5: #82c5a6;
+  --el-color-primary-light-7: #b6dcc9;
+  --el-color-primary-light-8: #cde9dc;
+  --el-color-primary-light-9: #e6f4ed;
+  --el-color-primary-dark-2: #0f6b47;
 
   /* 亮色模式变量 */
   --sidebar-bg: #{$menuBg};
   --sidebar-text: #{$menuText};
   --menu-hover: #{$menuHover};
-  --menu-active-text: #00b8a0;
+  --menu-active-text: #6fe0ac;
 
   --navbar-bg: #ffffff;
   --navbar-text: #334155;
-  --navbar-shadow: 0 1px 0 rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
+  --navbar-shadow: 0 1px 0 rgba(11, 31, 26, 0.06), 0 8px 24px rgba(11, 31, 26, 0.06);
 
-  --app-page-bg: #f1f5f9;
-  --app-radius-lg: 12px;
+  --app-page-bg: #f2f6f3;
+  --app-radius-lg: 14px;
+  --app-card-bg: #ffffff;
+  --app-card-border: #e3ece6;
+  --app-card-shadow: 0 1px 2px rgba(11, 31, 26, 0.04), 0 12px 32px rgba(11, 31, 26, 0.05);
 
   --tags-bg: #f8fafc;
   --tags-item-bg: #ffffff;
@@ -245,20 +254,20 @@ $green: #30B08F;
 $tiffany: #4AB7BD;
 $yellow: #FEC171;
 $panGreen: #30B08F;
-$--color-link: #008d71;
-$--color-main: #00b8a0;
+$--color-link: #0f6b47;
+$--color-main: #16865a;
 // 默认菜单主题风格
-$base-menu-color: #94a3b8;
+$base-menu-color: #a7c4b8;
 $base-menu-color-active: #f8fafc;
-$base-menu-background: #0f172a;
+$base-menu-background: #0b1f1a;
 $base-logo-title-color: #ffffff;
 
 $base-menu-light-color: rgba(0, 0, 0, 0.7);
 $base-menu-light-background: #ffffff;
 $base-logo-light-title-color: #001529;
 
-$base-sub-menu-background: #020617;
-$base-sub-menu-hover: #1e293b;
+$base-sub-menu-background: #071713;
+$base-sub-menu-hover: #16352c;
 $base-color-bk4: #999999;
 $base--color-bk2: #262626;
 $--color-bk3: #595959;
@@ -285,7 +294,7 @@ $base-sub-menu-background:#000c17;
 $base-sub-menu-hover:#001528;
 */
 
-$--color-primary: #00b8a0;
+$--color-primary: #16865a;
 $--color-success: #67C23A;
 $--color-warning: #E6A23C;
 $--color-danger: #F56C6C;

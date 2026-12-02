@@ -1,0 +1,56 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: yismart-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: yismart_root_123456
+      MYSQL_DATABASE: yismart_could
+      MYSQL_USER: yismart
+      MYSQL_PASSWORD: yismart_app_123456
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --default-time-zone=+08:00
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - yismart-mysql-data:/var/lib/mysql
+      - ./YiSmartCloud-background/sql/yismart_could.sql:/docker-entrypoint-initdb.d/01_yismart_could.sql:ro
+      - ./docker/mysql/init/99_local_repair.sql:/docker-entrypoint-initdb.d/99_local_repair.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 20s
+    networks:
+      - yismart-local
+
+  redis:
+    image: redis:7-alpine
+    container_name: yismart-redis
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: yismart_redis_123456
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\" --appendonly yes"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - yismart-redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - yismart-local
+
+volumes:
+  yismart-mysql-data:
+  yismart-redis-data:
+
+networks:
+  yismart-local:
+    name: yismart-local

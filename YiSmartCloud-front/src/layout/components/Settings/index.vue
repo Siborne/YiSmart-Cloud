@@ -92,7 +92,7 @@ const showSettings = ref(false)
 const theme = ref(settingsStore.theme)
 const sideTheme = ref(settingsStore.sideTheme)
 const storeSettings = computed(() => settingsStore)
-const predefineColors = ref(["#409EFF", "#ff4500", "#ff8c00", "#ffd700", "#90ee90", "#00ced1", "#1e90ff", "#c71585"])
+const predefineColors = ref(["#16865a", "#0f6b47", "#2f9d72", "#67c23a", "#4fae84", "#0b1f1a", "#c71585", "#ff8c00"])
 
 /** 是否需要topnav */
 function topNavChange(val) {
@@ -185,7 +185,7 @@ defineExpose({
       height: 100%;
       padding-top: 15px;
       padding-left: 24px;
-      color: #1890ff;
+      color: var(--el-color-primary);
       font-weight: 700;
       font-size: 14px;
     }

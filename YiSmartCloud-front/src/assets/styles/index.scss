@@ -131,8 +131,8 @@ aside {
 html:not(.dark) #app .main-container .app-container {
   background-color: var(--el-bg-color, #ffffff);
   border-radius: var(--app-radius-lg, 12px);
-  border: 1px solid var(--el-border-color-lighter, #ebeef5);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  border: 1px solid var(--app-card-border, #e3ece6);
+  box-shadow: var(--app-card-shadow, 0 1px 3px rgba(15, 23, 42, 0.06));
   margin: 10px 14px 18px;
 }
 

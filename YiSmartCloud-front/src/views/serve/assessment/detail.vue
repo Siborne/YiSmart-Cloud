@@ -413,8 +413,8 @@ function buildRadarOption() {
         value: dataVals,
         name: '系统得分',
         areaStyle: { color: area },
-        lineStyle: { width: 2.5, color: '#409eff' },
-        itemStyle: { color: '#409eff', borderColor: '#fff', borderWidth: 1 },
+        lineStyle: { width: 2.5, color: '#16865a' },
+        itemStyle: { color: '#16865a', borderColor: '#fff', borderWidth: 1 },
         symbolSize: 6
       }]
     }],
@@ -422,7 +422,7 @@ function buildRadarOption() {
       text: '中心综合约 ' + avg + ' 分',
       left: 'center',
       bottom: 4,
-      textStyle: { fontSize: 13, color: '#409eff', fontWeight: 600 }
+      textStyle: { fontSize: 13, color: '#16865a', fontWeight: 600 }
     }
   }
 }

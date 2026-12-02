@@ -1,0 +1,73 @@
+# 本地 Docker Compose 开发配置模板。复制为 application-local.yml 后按需修改。
+# application-local.yml 已被 .gitignore 忽略，请勿把真实密码提交到仓库。
+spring:
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    database: 0
+    password: ${REDIS_PASSWORD:change-me}
+    timeout: 10s
+    lettuce:
+      pool:
+        min-idle: 0
+        max-idle: 8
+        max-active: 8
+        max-wait: -1ms
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driverClassName: com.mysql.cj.jdbc.Driver
+    druid:
+      master:
+        url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/yismart_could?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia%2FShanghai
+        username: ${MYSQL_USER:yismart}
+        password: ${MYSQL_PASSWORD:change-me}
+      slave:
+        enabled: false
+        url:
+        username:
+        password:
+      initialSize: 5
+      minIdle: 10
+      maxActive: 20
+      maxWait: 60000
+      connectTimeout: 30000
+      socketTimeout: 60000
+      timeBetweenEvictionRunsMillis: 60000
+      minEvictableIdleTimeMillis: 300000
+      maxEvictableIdleTimeMillis: 900000
+      validationQuery: SELECT 1 FROM DUAL
+      testWhileIdle: true
+      testOnBorrow: false
+      testOnReturn: false
+      webStatFilter:
+        enabled: true
+      statViewServlet:
+        enabled: true
+        allow:
+        url-pattern: /druid/*
+        login-username: ruoyi
+        login-password: ${DRUID_PASSWORD:change-me}
+      filter:
+        stat:
+          enabled: true
+          log-slow-sql: true
+          slow-sql-millis: 1000
+          merge-sql: true
+        wall:
+          config:
+            multi-statement-allow: true
+
+ruoyi:
+  profile: ./data/uploadPath
+
+token:
+  secret: ${JWT_SECRET:change-me-to-a-long-random-string}
+
+wechat:
+  appId: ${WECHAT_APP_ID:}
+  appSecret: ${WECHAT_APP_SECRET:}
+
+yi:
+  qianfan:
+    api-key: ${QIANFAN_API_KEY:}
+    model: ${QIANFAN_MODEL:}

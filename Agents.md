@@ -45,3 +45,67 @@
 - 所有文本/源码文件使用 **UTF-8**。
 - 对仓库做**实质性代码或规则变更**后，在 **`docs/code_review/`** 新增一条当日记录（见 `code-change-review-log` 规则）。
 - **勿提交**：`**/target/**`、本地 IDE 私货（如未忽略的 `.idea/workspace.xml`）、含密钥的 `application-*.yml`。
+
+## Maven 模块（后端）
+
+| 模块 | 职责 |
+|------|------|
+| `YiSmartCloud-admin` | **启动模块** — Spring Boot 入口，聚合配置，无业务逻辑 |
+| `YiSmartCloud-framework` | 安全（Spring Security + JWT）、Redis、全局配置、拦截器 |
+| `YiSmartCloud-system` | 系统管理 — 用户、角色、菜单、字典、参数 |
+| `YiSmartCloud-common` | 公共工具 — `BaseController`、`AjaxResult`、`SecurityUtils`、AI 客户端 |
+| `YiSmartCloud-nursing-platform` | **养老业务核心** — 所有 `/serve/` 控制器、服务、VO、MyBatis XML |
+| `YiSmartCloud-quartz` | 定时任务 |
+| `YiSmartCloud-generator` | 代码生成（Velocity 模板） |
+| `YiSmartCloud-oss` | 对象存储（Aliyun OSS） |
+
+## 后端开发关键约束
+
+### ⚠️ Swagger 注解类型（易错）
+
+本项目使用 **Swagger 2** 注解（`io.swagger.annotations`）：`@Api`、`@ApiOperation`、`@ApiParam`。**不要**使用 springdoc/OpenAPI 3 注解（`io.swagger.v3.oas.annotations`）。
+
+### API 文档访问
+
+启动后访问 Knife4j 文档 UI：`/doc.html`（默认端口 8080）。OpenAPI JSON：`/v3/api-docs`。
+
+### 架构模式
+
+```
+Controller (@RestController, @PreAuthorize, @Log, @Api)
+  → Service (业务校验, @Transactional)
+    → Mapper (BaseMapper 简单 CRUD; 自定义 XML 处理 JOIN、树、统计)
+```
+
+- 控制器通过 `toAjax()`、`success()`、`getDataTable()` 返回 `AjaxResult`（分页用 `startPage()`）
+- 业务异常统一抛 `ServiceException`，不要在控制器散落校验
+- 写接口易重复提交的加 `@RepeatSubmit`（`org.FlyingSparrow.YiSmartCloud.common.annotation.RepeatSubmit`）
+
+### 后端分层约定
+
+- **`domain/`** — 持久化实体，继承 `BaseEntity`（含 `createTime/createBy/updateTime/updateBy/remark`）。非列字段用 `@TableField(exist = false)` 标注来源（JOIN 查询）
+- **`vo/`** — 接口返回对象，标注 `@ApiModel`/`@ApiModelProperty`（Swagger 2）
+- **`dto/`** — 请求/聚合 DTO，不加 `@TableName/@TableField`，用 `@Data`
+- **Mapper XML** — 共享列列表用 `<sql id="selectXxxVo">` + `<include refid="..."/>`；动态条件用 `<where>` + `<if>`；批量删除用 `<foreach collection="array">`
+
+## 前端开发关键约束
+
+### 权限标识对齐
+
+按钮权限用 `v-hasPermi="['module:entity:action']"`，必须与后端 `@PreAuthorize("@ss.hasPermi('module:entity:action')")` 完全一致。权限标识统一用 `list/query/add/edit/remove/export`。
+
+### 标准 CRUD 函数名
+
+`getList`、`handleQuery`、`resetQuery`、`handleAdd`、`handleUpdate`、`handleDelete`、`handleExport`。
+
+### 交互代理
+
+表单重置用 `proxy.resetForm`，提示/确认用 `proxy.$modal`，导出用 `proxy.download`。
+
+### API 函数命名
+
+`listX`/`getX`/`addX`/`updateX`/`delX`，与页面调用一一对应。统一使用 `@/utils/request`，GET 用 `params`，POST/PUT 用 `data`。
+
+### 路由
+
+业务菜单与路由主要由**后端菜单数据动态下发**（若依惯例），日常增页优先走菜单配置；非必要不依赖大量手写静态路由。

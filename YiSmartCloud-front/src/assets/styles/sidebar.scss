@@ -100,10 +100,10 @@
     .theme-dark .el-menu-item.is-active {
       background: linear-gradient(
         90deg,
-        rgba(0, 184, 160, 0.22),
-        rgba(0, 184, 160, 0.05)
+        rgba(111, 224, 172, 0.22),
+        rgba(111, 224, 172, 0.04)
       ) !important;
-      box-shadow: inset 3px 0 0 0 var(--el-color-primary, #00b8a0);
+      box-shadow: inset 3px 0 0 0 var(--menu-active-text, #6fe0ac);
     }
 
     .theme-light .el-menu-item,
@@ -115,8 +115,8 @@
     }
 
     .theme-light .el-menu-item.is-active {
-      background: rgba(0, 184, 160, 0.1) !important;
-      box-shadow: inset 3px 0 0 0 var(--el-color-primary, #00b8a0);
+      background: rgba(22, 134, 90, 0.1) !important;
+      box-shadow: inset 3px 0 0 0 var(--el-color-primary, #16865a);
     }
 
     // menu hover

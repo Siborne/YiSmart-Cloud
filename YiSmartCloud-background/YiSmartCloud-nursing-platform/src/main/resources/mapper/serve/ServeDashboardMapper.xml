@@ -32,7 +32,7 @@
                COUNT(*) AS cnt
         FROM visit_record
         WHERE (is_deleted IS NULL OR is_deleted = 0)
-        GROUP BY CASE WHEN status = 0 THEN 0 ELSE 1 END
+        GROUP BY CASE WHEN status = 0 THEN 'visit_pending' ELSE 'visit_done' END
     </select>
 
     <select id="countSysUserByStatus" resultType="org.FlyingSparrow.YiSmartCloud.serve.vo.dashboard.DashboardLabelCount">
@@ -50,7 +50,7 @@
                COALESCE(SUM(amount), 0) AS amount
         FROM bill_detail
         WHERE (is_deleted IS NULL OR is_deleted = 0)
-        GROUP BY CASE WHEN bill_type IN (1, 2, 3) THEN 0 ELSE 1 END
+        GROUP BY CASE WHEN bill_type IN (1, 2, 3) THEN 'bill_main' ELSE 'bill_other' END
     </select>
 
     <select id="countCheckInByNursingLevel" resultType="org.FlyingSparrow.YiSmartCloud.serve.vo.dashboard.DashboardLabelCount">
@@ -130,7 +130,7 @@
           AND pay_status = 1
           AND pay_time IS NOT NULL
           AND DATE(pay_time) BETWEEN #{start} AND #{end}
-        GROUP BY DATE(pay_time)
+        GROUP BY DATE_FORMAT(pay_time, '%Y-%m-%d')
     </select>
 
     <select id="sumBillUnpaidDailyBetween" resultType="org.FlyingSparrow.YiSmartCloud.serve.vo.dashboard.DashboardDayAmount">
@@ -141,7 +141,7 @@
           AND pay_status = 0
           AND create_time IS NOT NULL
           AND DATE(create_time) BETWEEN #{start} AND #{end}
-        GROUP BY DATE(create_time)
+        GROUP BY DATE_FORMAT(create_time, '%Y-%m-%d')
     </select>
 
     <select id="countCheckInStartsDailyBetween" resultType="org.FlyingSparrow.YiSmartCloud.serve.vo.dashboard.DashboardDayCount">
@@ -150,7 +150,7 @@
         FROM check_in
         WHERE start_date IS NOT NULL
           AND DATE(start_date) BETWEEN #{start} AND #{end}
-        GROUP BY DATE(start_date)
+        GROUP BY DATE_FORMAT(start_date, '%Y-%m-%d')
     </select>
 
     <select id="countCheckOutsDailyBetween" resultType="org.FlyingSparrow.YiSmartCloud.serve.vo.dashboard.DashboardDayCount">
@@ -160,7 +160,7 @@
         WHERE status = 1
           AND end_date IS NOT NULL
           AND DATE(end_date) BETWEEN #{start} AND #{end}
-        GROUP BY DATE(end_date)
+        GROUP BY DATE_FORMAT(end_date, '%Y-%m-%d')
     </select>
 
     <select id="countVisitsDailyBetween" resultType="org.FlyingSparrow.YiSmartCloud.serve.vo.dashboard.DashboardDayCount">
@@ -170,7 +170,7 @@
         WHERE (is_deleted IS NULL OR is_deleted = 0)
           AND visit_time IS NOT NULL
           AND DATE(visit_time) BETWEEN #{start} AND #{end}
-        GROUP BY DATE(visit_time)
+        GROUP BY DATE_FORMAT(visit_time, '%Y-%m-%d')
     </select>
 
     <select id="countCheckInStartsHourlyForDay" resultType="org.FlyingSparrow.YiSmartCloud.serve.vo.dashboard.DashboardCheckInHourCount">

@@ -81,6 +81,9 @@ pnpm-debug.log*
 .env.local
 .env.*.local
 
+# Local runtime secrets (never commit real passwords)
+YiSmartCloud-background/YiSmartCloud-admin/src/main/resources/application-local.yml
+
 # Build outputs
 dist/
 .nuxt/

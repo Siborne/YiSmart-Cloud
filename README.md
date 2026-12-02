@@ -1,16 +1,10 @@
 <p align="center">
-  <img src="assets/readme/logo.png" alt="颐智云 YiSmartCloud 标志：渐变云形与叶片图形及中英文名称" width="520" />
+  <img src="./assets/readme/logo.png" alt="颐智云 YiSmartCloud" width="520" />
 </p>
 
-# 颐智云（YiSmartCloud）项目说明
+# 颐智云（YiSmartCloud）
 
-<p>
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue.svg" />
-  <img alt="Build Status" src="https://img.shields.io/badge/build-passing-brightgreen.svg" />
-  <a href="https://github.com/Siborne/YiSmart-Cloud/issues"><img alt="GitHub issues" src="https://img.shields.io/github/issues/Siborne/YiSmart-Cloud.svg" /></a>
-  <a href="https://github.com/Siborne/YiSmart-Cloud/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Siborne/YiSmart-Cloud.svg" /></a>
-  <a href="https://github.com/Siborne/YiSmart-Cloud/network"><img alt="GitHub forks" src="https://img.shields.io/github/forks/Siborne/YiSmart-Cloud.svg" /></a>
-</p>
+> 面向养老机构的智慧养老管理平台：以老人档案、入住、床位、护理、合同、账单、健康评估和家属服务为主线，提供管理端与家属端两套触点。
 
 <p>
   <img alt="Java" src="https://img.shields.io/badge/Java-11-007396?logo=openjdk&logoColor=white" />
@@ -18,364 +12,355 @@
   <img alt="Vue" src="https://img.shields.io/badge/Vue-3.4.31-42b883?logo=vuedotjs&logoColor=white" />
   <img alt="Vite" src="https://img.shields.io/badge/Vite-5.3.2-646CFF?logo=vite&logoColor=white" />
   <img alt="Element Plus" src="https://img.shields.io/badge/Element%20Plus-2.7.6-409EFF?logo=element&logoColor=white" />
-  <img alt="MySQL" src="https://img.shields.io/badge/MySQL-8.x-4479A1?logo=mysql&logoColor=white" />
-  <img alt="Redis" src="https://img.shields.io/badge/Redis-6%2F7-DC382D?logo=redis&logoColor=white" />
+  <img alt="MySQL" src="https://img.shields.io/badge/MySQL-8.4-4479A1?logo=mysql&logoColor=white" />
+  <img alt="Redis" src="https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white" />
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue.svg" />
 </p>
 
-<p>
-  <img alt="Status" src="https://img.shields.io/badge/状态-开发中-orange" />
-  <img alt="Start Date" src="https://img.shields.io/badge/项目开始-2026--02--27-blue" />
-</p>
+## 项目简介
 
-`YiSmartCloud`（颐智云）是一套面向养老机构的**智慧养老管理系统**，前后端分离，以「老人全生命周期服务管理」为主线；其中**老人侧运营**优先围绕**入住办理、床位与护理等级配置、在院主数据**，并预留**护工 / 照护员派工与排班**与护理计划、员工主数据的衔接。同时覆盖房间床位、合同与费用、健康记录等场景。项目在 **RuoYi-Vue 3.8.9** 之上做业务化扩展：不是简单套模板，而是贴近机构真实运营流程的一体化平台；后端与前端 `package.json` 版本与若依基线对齐，便于对照官方升级说明。
+YiSmartCloud 基于若依 RuoYi-Vue 3.8.9 进行业务化扩展，后端为 Spring Boot 多模块工程，管理端为 Vue 3 + Vite + Element Plus。系统围绕养老服务机构的日常运营场景，覆盖从入住接待、资源分配、照护计划、费用结算到健康随访的完整链路。
 
-业务上侧重三点：**流程在线化**（可追踪、可审批、可沉淀）、**过程可视化**（老人与床位状态、服务与费用一目了然）、**规则可配置化**（菜单权限、字典、参数与代码生成降低迭代成本）。仓库包含 Vue3 管理端、Spring Boot 多模块后端、SQL 脚本，以及家属端 UniApp 源码目录 `YiSmartCloud-member-uniapp`（与可选的历史编译目录 `mp-weixin`），适合学习演练与团队二次开发。
+当前仓库同时包含：
 
-> 🕒 **首次 Git 提交时间：2026-02-27 01:01:02 +0800**（状态见上方徽章）
+- `YiSmartCloud-front/`：PC 管理端，开发环境由 Vite 代理 `/dev-api` 到后端 `8080`。
+- `YiSmartCloud-background/`：Spring Boot 多模块后端，启动模块为 `YiSmartCloud-admin`。
+- `YiSmartCloud-member-uniapp/`：家属端 UniApp 源码，支持 H5 与微信小程序构建。
+- `YiSmartCloud-background/sql/mock/`：按业务模块拆分的可重复导入 mock 数据。
 
-### 架构示意图
+> 本文截图来自本机真实运行的管理端与数据库，截图时已导入 mock 数据。截图采集于 2026-12-02，视口为 1600 × 1000。
+
+## 界面预览
+
+### 登录与首页
+
+<table>
+<tr>
+<td width="50%"><img src="./assets/readme/screenshots/login.png" alt="颐智云登录页" /></td>
+<td width="50%"><img src="./assets/readme/screenshots/dashboard.png" alt="颐智云数据看板" /></td>
+</tr>
+<tr>
+<td align="center">登录页：保留图形验证码与记住密码能力</td>
+<td align="center">首页：老人、床位、服务、员工、收入与趋势图</td>
+</tr>
+</table>
+
+### 护理服务
+
+<table>
+<tr>
+<td width="50%"><img src="./assets/readme/screenshots/project.png" alt="护理项目管理" /></td>
+<td width="50%"><img src="./assets/readme/screenshots/plan.png" alt="护理计划管理" /></td>
+</tr>
+<tr>
+<td align="center">护理项目：项目名称、价格、单位与护理要求</td>
+<td align="center">护理计划：计划与项目关联的执行时间、周期和频次</td>
+</tr>
+<tr>
+<td><img src="./assets/readme/screenshots/level.png" alt="护理等级管理" /></td>
+<td><img src="./assets/readme/screenshots/elder-info.png" alt="在院老人档案" /></td>
+</tr>
+<tr>
+<td align="center">护理等级：等级、护理计划、月度费用和说明</td>
+<td align="center">在院老人档案：身份、联系方式、健康摘要与在院状态</td>
+</tr>
+</table>
+
+### 楼层、房型与床位
+
+<table>
+<tr>
+<td width="50%"><img src="./assets/readme/screenshots/floor.png" alt="楼层管理" /></td>
+<td width="50%"><img src="./assets/readme/screenshots/room.png" alt="房型设置" /></td>
+</tr>
+<tr>
+<td align="center">楼层管理：楼层编号、名称、排序与启用状态</td>
+<td align="center">房型设置：房型、楼层、床位费用与房间介绍</td>
+</tr>
+<tr>
+<td colspan="2"><img src="./assets/readme/screenshots/bed.png" alt="床位预览" /></td>
+</tr>
+<tr>
+<td colspan="2" align="center">床位预览：按房间聚合展示空闲、入住、请假状态，可切换“全部床位”核对资源</td>
+</tr>
+</table>
+
+### 入住、合同与费用
+
+<table>
+<tr>
+<td width="50%"><img src="./assets/readme/screenshots/checkin.png" alt="入住办理" /></td>
+<td width="50%"><img src="./assets/readme/screenshots/checkin-config.png" alt="入住配置" /></td>
+</tr>
+<tr>
+<td align="center">入住办理：老人、床位、护理等级与入住期限</td>
+<td align="center">入住配置：押金、护理费、床位费、医保与补贴</td>
+</tr>
+<tr>
+<td><img src="./assets/readme/screenshots/contract.png" alt="合同管理" /></td>
+<td><img src="./assets/readme/screenshots/bill.png" alt="费用账单明细" /></td>
+</tr>
+<tr>
+<td align="center">合同管理：合同编号、协议、签约与终止信息</td>
+<td align="center">费用明细：按老人、月份、费用类型和支付状态筛选</td>
+</tr>
+</table>
+
+### 来访、预约与健康评估
+
+<table>
+<tr>
+<td width="50%"><img src="./assets/readme/screenshots/visit.png" alt="访客预约记录" /></td>
+<td width="50%"><img src="./assets/readme/screenshots/assessment.png" alt="健康评估" /></td>
+</tr>
+<tr>
+<td align="center">访客记录：来访人、预计到访时间、事由与审批状态</td>
+<td align="center">健康评估：上传体检报告后异步分析，列表显示分析状态</td>
+</tr>
+</table>
+
+### 健康评估详情
 
 <p align="center">
-  <img src="assets/readme/tech_pic.png" alt="颐智云技术架构：用户触点、网关、多模块后端、数据与 AI 集成" width="920" />
+  <img src="./assets/readme/screenshots/assessment-detail.png" alt="健康评估详情" width="920" />
 </p>
 
-<p align="center"><sub>上图用于总览产品与技术分层；网关、微服务拆分等以实际部署与代码为准。</sub></p>
+健康评估详情展示体检总结、健康评分、风险等级、AI 系统分值雷达图、异常分析与办理入住入口。
 
----
+### 系统管理
 
-## 1. 📂 仓库结构总览
+<table>
+<tr>
+<td width="50%"><img src="./assets/readme/screenshots/user.png" alt="用户管理" /></td>
+<td width="50%"><img src="./assets/readme/screenshots/role.png" alt="角色管理" /></td>
+</tr>
+<tr>
+<td align="center">用户管理</td>
+<td align="center">角色管理</td>
+</tr>
+<tr>
+<td><img src="./assets/readme/screenshots/menu.png" alt="菜单管理" /></td>
+<td><img src="./assets/readme/screenshots/notice.png" alt="通知公告" /></td>
+</tr>
+<tr>
+<td align="center">菜单与按钮权限</td>
+<td align="center">通知公告</td>
+</tr>
+<tr>
+<td colspan="2"><img src="./assets/readme/screenshots/job.png" alt="定时任务" /></td>
+</tr>
+<tr>
+<td colspan="2" align="center">定时任务：调度配置与执行日志</td>
+</tr>
+</table>
 
-仓库根目录核心结构如下：
+## 技术栈
 
-- 📁 `YiSmartCloud-front`：前端管理端（Vue3 + Vite + Element Plus）
-- 📱 `YiSmartCloud-member-uniapp`：家属端 **UniApp 源码**（Vue3 + Vite；编译微信小程序见该目录 README）
-- ☕ `YiSmartCloud-background`：后端服务（Spring Boot 多模块 Maven 工程）
-- 🗄️ `YiSmartCloud-background/sql`：数据库初始化与业务菜单脚本
-- 💬 `mp-weixin`：历史微信小程序**编译产物目录**（无 `.vue` 源码；日常开发请使用 `YiSmartCloud-member-uniapp` 构建后导入 `dist/build/mp-weixin`，或按需同步覆盖本目录）
-- 📝 `docs/code_review`：代码改动记录（按时间命名，便于审计）
-- 🤖 `.cursor/rules`：项目内 AI 协作规则与编码约束
-- 🖼️ `assets/readme/`：README 用示意图（Logo、架构、业务域、流程、联调拓扑等）
+| 层级 | 技术 |
+|---|---|
+| 后端 | Java 11、Spring Boot 2.5.15、Spring Security、JWT + Redis、MyBatis-Plus 3.5.2、PageHelper 1.4.7 |
+| 数据与缓存 | MySQL 8.4、Redis 7、Druid 1.2.23 |
+| 接口文档 | Knife4j 3.0.3 + Swagger 2 注解，启动后访问 `/doc.html` |
+| 管理端 | Vue 3.4.31、Vite 5.3.2、Vue Router 4.4.0、Pinia 2.1.7、Element Plus 2.7.6、ECharts 5.5.1 |
+| 家属端 | UniApp 3、Vue 3、Vite 5，支持 H5 与微信小程序 |
+| 辅助能力 | Apache POI、Velocity、Kaptcha、OSHI、Fastjson2 |
 
-### 多端形态（示意）
+## 业务模块
 
-<p align="center">
-  <img src="assets/readme/multi_client.png" alt="颐智云多端形态：PC 管理端与微信小程序共用后端能力" width="880" />
-</p>
+| 模块 | 主要能力 | 管理端入口 |
+|---|---|---|
+| 首页看板 | 老人、床位、服务、员工、收入、年龄分布、护理等级与预约总览 | `/index` |
+| 护理项目 | 护理服务项目、单位、价格、护理要求、启停用 | `/serve/project` |
+| 护理计划 | 计划维护、护理项目关联、执行时间/周期/频次 | `/serve/plan` |
+| 护理等级 | 等级、护理计划、月度护理费、说明 | `/serve/level` |
+| 在院老人 | 老人身份、联系方式、健康摘要、状态、家属绑定 | `/serve/oldPeople` |
+| 房型与楼层 | 房型、床位费、房间介绍、楼层、启停用 | `/liveIn/room`、`/liveIn/floor` |
+| 床位预览 | 按房间展示空闲/入住/请假床位 | `/liveIn/bedPreview` |
+| 入住办理 | 老人、家属、期限、护理等级、床位、押金、签约与费用预览 | `/enterQuit/checkIn` |
+| 入住配置 | 押金、护理费、床位费、医保、政府补贴、其他费用 | `/tool/checkInConfig` |
+| 合同管理 | 合同编号、协议附件、签约日期、到期与解除 | `/tool/contract` |
+| 费用账单 | 老人账单、费用类型、应收金额、支付状态与时间 | `/tool/detail` |
+| 健康评估 | 体检报告上传、异步 AI 分析、评分/风险/系统分值/异常项 | `/enterQuit/assessment` |
+| 来访管理 | 访客记录、预计到访时间、事由、审批状态 | `/ppointment/reservation` |
+| 家属端 | 家属绑定、健康档案、服务下单、预约、账单、合同 | `YiSmartCloud-member-uniapp/` |
+| 系统管理 | 用户、角色、菜单、部门、岗位、字典、参数、公告、日志、任务 | `/system/*`、`/monitor/*` |
 
-<p align="center"><sub>管理端与小程序为不同工程，共用后端 API；小程序上线需配置合法域名与 HTTPS。</sub></p>
+> 部分业务页面在当前菜单配置中挂在隐藏路由下（例如老人档案、合同、账单、入住配置），但仍可通过对应 URL 和按钮权限访问。
 
-后端 `YiSmartCloud-background` 是多模块聚合工程，根 `pom.xml` 管理版本与依赖，包含以下模块：
+## 项目结构
 
-- 🚀 `YiSmartCloud-admin`：Web 服务入口、启动类与统一配置
-- 🧱 `YiSmartCloud-framework`：安全、Redis、全局配置等基础框架能力
-- 👥 `YiSmartCloud-system`：系统管理模块（用户、角色、菜单、字典等）
-- ⏰ `YiSmartCloud-quartz`：定时任务模块
-- 🪄 `YiSmartCloud-generator`：代码生成模块
-- 🧩 `YiSmartCloud-common`：公共工具与通用封装
-- 🏥 `YiSmartCloud-nursing-platform`：养老业务核心模块
-- ☁️ `YiSmartCloud-oss`：对象存储相关能力
-
----
-
-## 2. 🧰 技术栈（按当前代码真实扫描）
-
-### 2.1 💚 前端（`YiSmartCloud-front`）
-
-- 核心框架：`Vue 3.4.31`
-- 构建工具：`Vite 5.3.2`
-- 路由：`Vue Router 4.4.0`
-- 状态管理：`Pinia 2.1.7`
-- UI 组件：`Element Plus 2.7.6`
-- 图表：`ECharts 5.5.1`
-- 网络请求：`Axios 0.28.1`
-- 其他常用库：
-  - `@element-plus/icons-vue`
-  - `@vueuse/core`
-  - `@vueup/vue-quill`
-  - `js-cookie`
-  - `jsencrypt`
-  - `nprogress`
-  - `vuedraggable`
-- 工程插件：
-  - `@vitejs/plugin-vue`
-  - `unplugin-auto-import`
-  - `vite-plugin-compression`
-  - `vite-plugin-svg-icons`
-
-### 2.2 ☕ 后端（`YiSmartCloud-background`）
-
-- Java 版本：`JDK 11`
-- 核心框架：`Spring Boot 2.5.15`
-- 安全框架：`Spring Security 5.7.12`
-- ORM / 持久层：
-  - `MyBatis-Plus 3.5.2`
-  - `PageHelper 1.4.7`
-- 数据源连接池：`Druid 1.2.23`
-- 鉴权方式：`JWT (jjwt 0.9.1)` + Redis
-- API 文档：`Springfox 3`（`DocumentationType.OAS_30`，OpenAPI 3 风格）+ `Knife4j 3.0.3`；与部分资料中的 “springdoc-openapi” 不是同一套依赖，联调时以本仓库 `SwaggerConfig` 为准
-- 工具组件：
-  - `fastjson2 2.0.53`
-  - `Apache POI 4.1.2`（Excel 导入导出）
-  - `Velocity 2.3`（代码生成模板）
-  - `kaptcha 2.3.3`（验证码）
-  - `OSHI 6.8.1`（系统信息监控）
-- 数据库：`MySQL 8.x`（驱动 `mysql-connector-java`）
-- 缓存：`Redis`（Lettuce 连接池）
-- AI 接入（可选）：百度千帆 OpenAI 兼容接口（依赖 `openai-java`，通用封装见 `YiSmartCloud-common` 中的 `QianfanChatSupport`）
-
-> 说明：以上版本来自 `package.json`、`pom.xml`、`application*.yml` 及根 `pom.xml` 依赖管理的实际扫描。
-
----
-
-## 3. 🏥 业务模块能力（当前已落地）
-
-养老业务 HTTP 接口多为 **`/serve/...`** 前缀，与前端 `src/api/serve/` 及开发代理 `/dev-api` 组合使用（例如请求路径形如 `/dev-api/serve/...`）。
-
-### 业务域关系（示意）
-
-<p align="center">
-  <img src="assets/readme/business_domains.png" alt="颐智云养老业务域关系：档案、护理、空间、入住、合同费用与健康等" width="920" />
-</p>
-
-<p align="center"><sub>示意图侧重概念归类；表结构、接口路径以代码与 SQL 为准。</sub></p>
-
-从前端 `src/views/serve` 与后端 `nursing-platform/controller` 对应关系来看，当前养老业务主要包括：
-
-- 👴 `elder info` 在院老人主数据（与入住联动；护工分配建议在排班/派工能力中对接 `elder_id`）
-- 📶 `nursing level` 护理等级管理
-- 📋 `nursing project` 护理项目管理
-- 📅 `nursing plan` 护理计划管理
-- 🚪 `room` 房间管理
-- 🛏️ `bed` 床位管理
-- 🩺 `health record` 健康数据记录
-- 🚶 `visit record` 探访记录
-- 📜 `check-in record` 入住历史记录
-- 🏠 `check-in` 入住办理
-- ⚙️ `check-in config` 入住配置
-- 📄 `contract` 合同管理
-- 💰 `bill detail` 费用明细（后端控制器已存在）
-- 🤖 `health assessment` 健康评估（含可扩展的 AI 辅助分析能力，详见 `HealthAssessmentController` 与相关 SQL）
-
-同时保留 RuoYi 标准系统能力：用户、角色、部门、菜单、字典、参数、日志、任务调度、代码生成、缓存监控等。
-
-### 健康评估与 AI（概念示意）
-
-<p align="center">
-  <img src="assets/readme/health_ai_concept.png" alt="健康评估与 AI：档案与表单到模型服务再到结构化结果的示意" width="800" />
-</p>
-
-<p align="center"><sub>AI 输出需结合业务校验与人工审核；上图仅为能力示意，非医疗诊断结论。</sub></p>
-
----
-
-## 4. 🛏️ 入住办理近期改造说明（重点）
-
-最近对「入住办理」做了交互升级：列表发起申请改为**独立申请页**，分区更清晰、步骤更直观。
-
-### 申请页流程（示意）
-
-<p align="center">
-  <img src="assets/readme/checkin_flow.png" alt="入住办理申请页流程：基本信息、家属、配置、签约、费用预览至提交" width="900" />
-</p>
-
-<p align="center"><sub>与真实页面字段、校验规则以代码为准；路由与接口见下列文件。</sub></p>
-
-变更要点：
-
-1. 🔀 列表页「发起入住申请」改为跳转独立页面，不再使用同页简化表单。
-2. 🧩 独立页面按业务分区，包含：
-   - 👤 基本信息
-   - 👨‍👩‍👧 家属信息
-   - ⚙️ 入住配置
-   - ✍️ 签约办理
-   - 💳 费用预览
-3. ✅ 提交仍调用入住新增接口，成功后返回入住列表。
-4. 🔗 路由入口：`/serve/checkIn-apply/index`。
-
-相关关键文件：
-
-- `YiSmartCloud-front/src/views/serve/checkIn/index.vue`
-- `YiSmartCloud-front/src/views/serve/checkIn/apply.vue`
-- `YiSmartCloud-front/src/router/index.js`
-- `YiSmartCloud-front/src/api/serve/checkIn.js`
-
----
-
-## 5. 💻 本地开发环境要求
-
-建议环境：
-
-- ☕ JDK `11`
-- 📦 Maven `3.8+`
-- 🟢 Node.js `18+`（推荐 LTS）
-- 🐬 MySQL `8.x`
-- 🔴 Redis `6.x / 7.x`
-- 🔧 Git `2.3+`
-
-Windows / macOS / Linux 均可运行；若在 Windows 下开发，请将终端与编辑器统一为 **UTF-8** 编码。
-
-### 本地联调拓扑（示意）
-
-<p align="center">
-  <img src="assets/readme/dev_topology.png" alt="本地开发联调：浏览器、Vite 代理、Spring Boot、MySQL 与 Redis" width="920" />
-</p>
-
-<p align="center"><sub>端口以本地配置为准（常见为前端 80、后端 8080）；生产环境需单独规划域名与 TLS。</sub></p>
-
----
-
-## 6. ☕ 后端启动步骤（开发环境）
-
-### 6.1 🗄️ 初始化数据库
-
-先创建数据库（名称可自定义），再导入 SQL 脚本。仓库中可参考：
-
-- `YiSmartCloud-background/sql/ry_20250417.sql`
-- `YiSmartCloud-background/sql/quartz.sql`
-- `YiSmartCloud-background/sql/nursing_project/*.sql`
-- `YiSmartCloud-background/sql/other/*.sql`
-
-> 不同脚本可能有业务迭代差异，建议按“基础表 -> 业务表 -> 菜单脚本”顺序导入，并在本地做一次字段核对。
-
-### 6.2 📝 修改配置
-
-重点检查以下文件中的数据库与缓存配置：
-
-- `YiSmartCloud-background/YiSmartCloud-admin/src/main/resources/application.yml`
-- `YiSmartCloud-background/YiSmartCloud-admin/src/main/resources/application-druid.yml`
-
-必须按本地环境修改：
-
-- MySQL 地址、端口、库名、账号、密码
-- Redis 地址、端口、密码
-- 上传目录 `ruoyi.profile`
-- JWT 秘钥（建议替换默认值）
-- OSS 相关配置（如启用）
-
-### 6.3 ▶️ 启动后端
-
-在 `YiSmartCloud-background` 目录执行：
-
-```bash
-mvn clean install -DskipTests
-mvn -pl YiSmartCloud-admin spring-boot:run
+```text
+YiSmartCloud/
+├─ YiSmartCloud-background/                 # Spring Boot 多模块后端
+│  ├─ YiSmartCloud-admin/                   # 启动模块、配置文件、测试类
+│  ├─ YiSmartCloud-common/                  # 通用工具与基础响应
+│  ├─ YiSmartCloud-framework/               # Security、JWT、Redis、全局配置
+│  ├─ YiSmartCloud-system/                  # 用户、角色、菜单、字典、日志
+│  ├─ YiSmartCloud-nursing-platform/        # 养老业务核心模块与 Mapper XML
+│  ├─ YiSmartCloud-quartz/                  # 定时任务
+│  ├─ YiSmartCloud-generator/               # 代码生成
+│  ├─ YiSmartCloud-oss/                     # 对象存储
+│  └─ sql/
+│     ├─ yismart_could.sql                  # 基础数据库快照
+│     └─ mock/                              # 可重复导入的业务 mock 数据
+├─ YiSmartCloud-front/                      # Vue 3 管理端
+├─ YiSmartCloud-member-uniapp/              # 家属端 UniApp 源码
+├─ assets/readme/screenshots/               # README 实际运行截图
+├─ docker/                                  # 本地数据库初始化补丁
+├─ scripts/                                 # 本地启动、停止与截图脚本
+├─ docs/                                    # 运行说明与代码变更记录
+├─ docker-compose.local.yml                 # Windows Docker Desktop 本地中间件
+└─ README.md
 ```
 
-默认端口：`8080`  
-启动类：`org.FlyingSparrow.YiSmartCloud.YiSmartCloudApplication`
+## 本地启动（Windows Docker Desktop）
 
----
+### 1. 启动 MySQL 与 Redis
 
-## 7. 💚 前端启动步骤（开发环境）
+```powershell
+.\scripts\start-local.ps1
+```
 
-在 `YiSmartCloud-front` 目录执行：
+默认端口：
 
-```bash
+| 服务 | 容器 | 端口 |
+|---|---|---|
+| MySQL 8.4 | `yismart-mysql` | `3306` |
+| Redis 7 | `yismart-redis` | `6379` |
+
+数据卷为 `yismartcloud_yismart-mysql-data` 与 `yismartcloud_yismart-redis-data`。首次启动会自动导入 `YiSmartCloud-background/sql/yismart_could.sql`。
+
+### 2. 启动后端
+
+```powershell
+cd .\YiSmartCloud-background
+mvn -pl YiSmartCloud-admin -am -DskipTests package
+java -Dfile.encoding=UTF-8 -jar .\YiSmartCloud-admin\target\YiSmartCloud-admin.jar --spring.profiles.active=local
+```
+
+后端默认地址：`http://127.0.0.1:8080`。接口文档：`http://127.0.0.1:8080/doc.html`。
+
+将 `YiSmartCloud-background/YiSmartCloud-admin/src/main/resources/application-local.yml.example` 复制为同目录下的 `application-local.yml` 后使用（真实配置文件不会提交到仓库）。配置支持以下环境变量：
+
+```text
+MYSQL_HOST / MYSQL_PORT / MYSQL_USER / MYSQL_PASSWORD
+REDIS_HOST / REDIS_PORT / REDIS_PASSWORD
+```
+
+### 3. 启动管理端
+
+```powershell
+cd .\YiSmartCloud-front
 npm install
 npm run dev
 ```
 
-默认开发端口：`80`（见 `vite.config.js`）  
-开发代理前缀：`/dev-api` -> `http://localhost:8080`
+Vite 默认监听 `80`，访问 `http://127.0.0.1/`。开发代理将 `/dev-api` 转发到 `http://localhost:8080`。
 
-构建命令：
+### 4. 启动家属端
 
-```bash
-npm run build:stage
-npm run build:prod
+```powershell
+cd .\YiSmartCloud-member-uniapp
+npm install
+npm run dev:h5
 ```
 
-环境变量文件：
+微信小程序开发与构建：
 
-- `.env.development`
-- `.env.staging`
-- `.env.production`
+```powershell
+npm run dev:mp-weixin
+npm run build:mp-weixin
+```
 
-### 7.1 💬 微信小程序（家属端）
+用微信开发者工具导入 `dist/dev/mp-weixin` 或 `dist/build/mp-weixin`。家属端通过 `VITE_API_BASE` 直连后端，请求头使用 `Authorization: Bearer <jwt>`。
 
-- **推荐（源码）**：目录 [`YiSmartCloud-member-uniapp`](YiSmartCloud-member-uniapp) 为 UniApp（Vue3 + Vite）工程。安装依赖后执行 `npm run build:mp-weixin`，用微信开发者工具导入 **`YiSmartCloud-member-uniapp/dist/build/mp-weixin`**。环境变量 `VITE_API_BASE` 指向后端根地址（示例见 `.env.example` / `.env.development`），与 RuoYi 的 `Authorization: Bearer <jwt>` 一致。
-- **历史目录 `mp-weixin`**：多为旧版 uni-app **编译输出**，便于对照页面路径与联调；新功能请在 `YiSmartCloud-member-uniapp` 修改后再编译。
-- 上线前在小程序后台配置 **request 合法域名**（生产须 HTTPS），并保证后端已配置 `wechat.appId` / `wechat.appSecret` 以支持登录与手机号能力。
+## Mock 数据
 
----
+`YiSmartCloud-background/sql/mock/` 下的脚本使用固定 `9xxxxx` ID 段，先清空旧演示数据，再按模块插入，可重复执行。
 
-## 8. 🔌 接口文档与联调建议
+| 文件 | 内容 |
+|---|---|
+| `00_mock_cleanup.sql` | 清理固定 ID 段的旧演示数据 |
+| `01_elder_family.sql` | 24 位老人、12 位家属、20 条家属绑定 |
+| `02_space.sql` | 4 个演示楼层、12 个房型、34 张床位 |
+| `03_nursing_config.sql` | 6 个护理计划、14 个护理项目、33 条计划项目关联、6 个护理等级 |
+| `04_checkin_business.sql` | 18 条入住/配置/记录、18 份合同、48 条账单、96 条健康监测、12 条健康评估、20 条访客记录、20 条预约和 15 条家属服务订单 |
+| `05_system_demo.sql` | 8 个演示用户、岗位/角色关联、5 条公告、30 条登录日志、30 条操作日志和 10 条任务日志 |
 
-当前后端已集成 Springfox（OAS 3）+ Knife4j。启动成功后可访问（以本地为例）：
+### 统一导入测试类
 
-- 📄 OpenAPI JSON：`/v3/api-docs`（Springfox 3 默认路径之一）
-- 📖 文档 UI：一般为 Knife4j 的 `/doc.html`；亦可尝试 `/swagger-ui/index.html`（以 `SecurityConfig` 白名单与静态资源配置为准）
+```text
+YiSmartCloud-background/
+└─ YiSmartCloud-admin/src/test/java/org/FlyingSparrow/YiSmartCloud/mock/MockDataImportTest.java
+```
 
-联调建议：
+该测试类按文件名顺序读取 `sql/mock/*.sql`，使用 UTF-8 和 Spring `ScriptUtils` 执行，并校验各模块数量及关键关联。
 
-1. 🖥️ 先保证后端 8080 可访问；
-2. 🔗 前端再通过 `/dev-api` 代理调用；
-3. 🔑 如出现 401，先检查登录态 token 与权限标识；
-4. 🧪 如接口通但页面空白，优先检查字段命名与后端 VO 返回结构是否一致。
+Windows PowerShell 运行方式：
 
----
+```powershell
+$env:MYSQL_PASSWORD=(docker exec yismart-mysql printenv MYSQL_PASSWORD).Trim()
+cd .\YiSmartCloud-background
+mvn -pl YiSmartCloud-admin -am -Dtest=MockDataImportTest -DfailIfNoTests=false test
+```
 
-## 9. 🛡️ 配置与安全注意事项
+可覆盖的环境变量：
 
-当前仓库配置中可见示例连接信息（数据库、Redis、Druid 控制台、OSS），在真实部署前请务必处理：
+```text
+MYSQL_HOST=127.0.0.1
+MYSQL_PORT=3306
+MYSQL_DATABASE=yismart_could
+MYSQL_USER=yismart
+MYSQL_PASSWORD=<本机数据库密码>
+MOCK_SQL_DIR=<自定义 mock SQL 目录>
+```
 
-- 🔐 不要将真实生产密码写入仓库；
-- 🧷 推荐通过环境变量或外部配置中心注入敏感值；
-- 🎫 上线前替换 JWT secret；
-- 🚧 限制 Druid 控制台访问白名单；
-- 👤 根据最小权限原则分配数据库账号权限。
+导入后数据库包含以下演示规模（包含仓库原有的少量测试数据）：
 
----
+- 老人档案 25 条、楼层 6 条、房间 14 间、床位 35 张。
+- 护理项目 26 个、护理计划 7 个、护理等级 7 个、计划项目关联 33 条。
+- 入住登记 23 条、入住配置 19 条、入住记录 18 条、合同 19 份。
+- 账单 48 条、健康监测 96 条、健康评估 13 条。
+- 访客记录 20 条、预约 20 条、家属服务订单 15 条、系统用户 10 个。
 
-## 10. 🤝 Git 与协作规范（本仓库约定）
+> mock 数据仅用于本地演示和联调，不应直接用于生产库。导入前请确认数据库为开发环境，并备份已有数据。
 
-1. 📄 所有代码/文档统一 UTF-8；
-2. 📋 每次代码变更需在 `docs/code_review` 新增记录文件；
-3. 🧹 临时构建文件不要提交到 Git；
-4. 🔄 前后端接口改动需同步更新文档与页面字段。
+## API 与开发约定
 
-仓库 `.gitignore` 中已包含下列规则（防止 Vite 运行时时间戳快照等误提交）：
+- 护理业务接口前缀为 `/serve/...`，前端接口封装在 `YiSmartCloud-front/src/api/serve/`。
+- 分页列表统一使用 `startPage()` + `getDataTable()`；写接口使用 `toAjax()`、`success()`。
+- 业务异常统一抛出 `ServiceException`，重复提交接口使用 `@RepeatSubmit`。
+- Swagger 注解使用 Swagger 2：`io.swagger.annotations.*`，不要混用 OpenAPI 3 注解。
+- 前端按钮权限使用 `v-hasPermi`，必须与后端 `@PreAuthorize("@ss.hasPermi(...)")` 保持一致。
+- 管理端通过后端菜单动态生成路由；新增页面时优先配置菜单与按钮权限。
 
-- `**/vite.config.js.timestamp-*.mjs`
-- `.vite/`
+## 截图复现
 
-项目内 Cursor / 协作向的说明与约定见目录：
+截图脚本位于 `scripts/capture-readme-screenshots.cjs`，使用 Playwright 与管理员令牌按页面清单截图，输出到 `assets/readme/screenshots/`。截图依赖本机运行中的管理端、后端和 mock 数据。
 
-- `.cursor/rules/`（如 UTF-8 编码、变更记录 `docs/code_review`、前后端约定等）
+## 常见问题
 
----
+### 首页出现 `only_full_group_by` 错误
 
-## 11. ❓ 常见问题（FAQ）
+已修正 `ServeDashboardMapper.xml` 中访客审批、账单类型和日期趋势的 `GROUP BY` 表达式，使其与 `SELECT` 表达式一致，兼容 MySQL 8 的默认 `sql_mode`。如果使用旧 jar，请重新打包或替换后端。
 
-### Q1：🔍 前端启动后接口 404？
+### 登录提示验证码失效
 
-先确认后端是否在 `8080` 启动；再检查前端请求是否走了 `/dev-api` 前缀；最后检查 `vite.config.js` 代理是否被改动。
+验证码开关保存在 `sys_config` 和 Redis 的 `sys_config:sys.account.captchaEnabled`。本地截图或自动化联调可临时关闭，完成后应恢复为 `true`。生产环境建议保持开启。
 
-### Q2：🧭 登录成功后菜单为空？
+### 页面有数据但详情打开失败
 
-通常是角色菜单权限未分配，或后端菜单数据未初始化完整。先检查系统管理里的角色/菜单绑定，再确认 SQL 菜单脚本是否执行。
+详情页依赖后端对象存储、PDF 解析或 AI 配置。未配置 OSS/千帆密钥时，列表和编辑仍可使用，但上传报告与 AI 分析会返回配置相关错误。
 
-### Q3：🗃️ 导入 SQL 后部分业务页面报字段不存在？
+### 前端启动后无法请求后端
 
-说明你的 SQL 版本与当前代码不一致。请按业务模块的最新 `table.sql`、`table2.sql` 进行增量比对。
+确认：
 
-### Q4：📎 上传图片/文件失败？
+1. 后端正在监听 `8080`；
+2. 管理端使用 `npm run dev`，代理前缀为 `/dev-api`；
+3. Docker 中 MySQL/Redis 健康；
+4. 浏览器未使用旧的登录 Cookie，必要时清理 `Admin-Token` 后重新登录。
 
-确认 `ruoyi.profile` 目录有写权限；若走 OSS，需确认 OSS endpoint 与 key 配置正确。
+## License
 
----
-
-## 12. 🗺️ 后续建议
-
-- 🧩 评估将「入住申请」拆为聚合 DTO 或分步接口，减少前端拼装与重复提交风险。
-- 🧪 为护理核心链路补充集成测试（入住、退住、床位占用冲突等）。
-- 🐳 补充标准化部署说明（Docker Compose / K8s 等）。
-- 📚 前后端 README 保持关键信息同步（端口、代理、环境变量、业务变更）。
-- 🖼️ 仓库内另有宽屏背景素材 `assets/readme/background_readme_banner.png`，可按需用于活动页或登录页视觉。
-
----
-
-📌 许可证：MIT License  
-👤 项目所有者：Siborne  
-🔗 仓库：`YiSmart-Cloud`
-
+本项目使用 MIT License，详见 [LICENSE](./LICENSE)。

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="322" height="292" viewBox="0 0 322 292" fill="none">
+  <!-- Based on Lucide "inbox" (ISC License) -->
+  <circle cx="161" cy="146" r="104" fill="#E8F5EE"/>
+  <circle cx="161" cy="146" r="80" fill="#F3FAF6"/>
+  <g transform="translate(113 98) scale(4)" stroke="#16865A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
+    <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/>
+  </g>
+  <circle cx="250" cy="74" r="7" fill="#8FD7B4"/>
+  <circle cx="72" cy="90" r="5" fill="#B9E7D1"/>
+  <circle cx="258" cy="212" r="4" fill="#B9E7D1"/>
+  <circle cx="64" cy="206" r="6" fill="#8FD7B4" fill-opacity="0.65"/>
+</svg>

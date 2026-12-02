@@ -3,7 +3,7 @@
 .info{
     // 搜索PDF按钮样式
     .searchPdf{
-      color:#409EFF ; // 按钮文字颜色设置为蓝色
+      color: var(--el-color-primary); // 按钮文字颜色跟随主题
     }
   }
   

@@ -38,7 +38,7 @@ const setOption = () => {
   nextTick(() => {
     setTimeout(() => {
       option = {
-        color: ['#00B8A0'],
+  color: ['#16865a'],
         tooltip: {
           trigger: 'axis',
           formatter(params) {

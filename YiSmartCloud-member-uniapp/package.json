@@ -1,0 +1,25 @@
+{
+  "name": "yismartcloud-member-uniapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "YiSmartCloud family member WeChat mini program",
+  "scripts": {
+    "dev:h5": "uni",
+    "build:h5": "uni build",
+    "dev:mp-weixin": "uni -p mp-weixin",
+    "build:mp-weixin": "uni build -p mp-weixin"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "3.0.0-4020920240930001",
+    "@dcloudio/uni-components": "3.0.0-4020920240930001",
+    "@dcloudio/uni-h5": "3.0.0-4020920240930001",
+    "@dcloudio/uni-mp-weixin": "3.0.0-4020920240930001",
+    "vue": "3.4.31"
+  },
+  "devDependencies": {
+    "@dcloudio/uni-cli-shared": "3.0.0-4020920240930001",
+    "@dcloudio/vite-plugin-uni": "3.0.0-4020920240930001",
+    "sass": "1.77.5",
+    "vite": "5.3.2"
+  }
+}

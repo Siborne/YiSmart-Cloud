@@ -42,7 +42,7 @@ const setOption = () => {
   let option = null;
   nextTick(() => {
     option = {
-      color: ['#4D8DFF', '#00B8A0'],
+  color: ['#16865a', '#8fd7b4'],
       tooltip: {
         trigger: 'axis',
         formatter(params) {

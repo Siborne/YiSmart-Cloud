@@ -91,7 +91,7 @@ const { proxy } = getCurrentInstance()
 
 const loginForm = ref({
   username: "admin",
-  password: "admin123",
+  password: "",
   rememberMe: false,
   code: "",
   uuid: ""
@@ -178,7 +178,7 @@ getCookie()
   align-items: center;
   justify-content: center;
   padding: 32px 20px 72px;
-  background: #0f172a url("@/assets/images/login-background.jpg") center / cover no-repeat;
+  background: #0b1f1a url("@/assets/images/login-background.jpg") center / cover no-repeat;
   box-sizing: border-box;
 }
 
@@ -187,9 +187,9 @@ getCookie()
   inset: 0;
   background: linear-gradient(
     125deg,
-    rgba(15, 23, 42, 0.82) 0%,
-    rgba(15, 23, 42, 0.55) 42%,
-    rgba(0, 184, 160, 0.18) 100%
+    rgba(11, 31, 26, 0.9) 0%,
+    rgba(11, 31, 26, 0.62) 42%,
+    rgba(22, 134, 90, 0.28) 100%
   );
   pointer-events: none;
 }
@@ -221,14 +221,14 @@ getCookie()
   font-weight: 600;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: #00b8a0;
+  color: #16865a;
 }
 
 .login-title {
   margin: 0 0 8px;
   font-size: 22px;
   font-weight: 700;
-  color: #0f172a;
+  color: #0b1f1a;
   line-height: 1.35;
 }
 
@@ -260,7 +260,7 @@ getCookie()
   }
 
   :deep(.el-input__wrapper.is-focus) {
-    box-shadow: 0 0 0 1px #00b8a0 inset, 0 0 0 3px rgba(0, 184, 160, 0.15);
+    box-shadow: 0 0 0 1px #16865a inset, 0 0 0 3px rgba(22, 134, 90, 0.15);
   }
 }
 
@@ -299,8 +299,8 @@ getCookie()
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
-    border-color: #00b8a0;
-    box-shadow: 0 0 0 2px rgba(0, 184, 160, 0.12);
+    border-color: #16865a;
+    box-shadow: 0 0 0 2px rgba(22, 134, 90, 0.12);
   }
 }
 
@@ -325,7 +325,7 @@ getCookie()
 
 .login-register {
   font-size: 14px;
-  color: #00b8a0;
+  color: #16865a;
   font-weight: 500;
 }
 
